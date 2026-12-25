@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- The members' fish market page: view only. app.js fills it from the data file named in config.js. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a0b0d">
+  <title>Fish market</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Fish market</h1>
+      <p id="headline" hidden></p>
+      <p id="outlook" hidden></p>
+      <p id="times" class="times" hidden><span id="updated"></span><span id="next"></span></p>
+    </header>
+
+    <p id="stale" class="notice" role="status" hidden></p>
+    <p id="offline" class="quiet" role="status" hidden>Could not refresh. Showing the last prices.</p>
+
+    <div id="status" class="panel status">
+      <p id="status-text" role="status">Loading prices…</p>
+      <button id="retry" type="button" hidden>Try again</button>
+    </div>
+
+    <div id="content" hidden>
+      <section id="events" aria-label="Running events" hidden></section>
+
+      <section class="panel fishbox" aria-label="Fish prices">
+        <table id="table" role="table">
+          <thead role="rowgroup"><tr id="heads" role="row"></tr></thead>
+          <tbody id="rows" role="rowgroup"></tbody>
+        </table>
+        <p id="nofish" class="quiet" hidden>No fish on the market right now.</p>
+      </section>
+
+      <section id="detail" class="panel" aria-labelledby="detail-name" hidden>
+        <div class="detail-top">
+          <h2 id="detail-name"></h2>
+          <div id="ranges" class="ranges" role="group" aria-label="Chart range"></div>
+        </div>
+        <dl class="stats">
+          <div><dt>Now</dt><dd id="now"></dd></div>
+          <div><dt>Low</dt><dd id="low"></dd></div>
+          <div><dt>High</dt><dd id="high"></dd></div>
+        </dl>
+        <div id="chart" class="chart">
+          <svg id="svg" role="img" tabindex="0"></svg>
+          <div id="tip" class="tip" hidden></div>
+        </div>
+        <p id="nohistory" class="quiet" hidden>No price history yet.</p>
+        <p id="live" class="sr" aria-live="polite"></p>
+        <p id="stalls" class="quiet" hidden></p>
+        <div id="flows" class="flows" hidden>
+          <h3>Last 24 h</h3>
+          <ul id="flow-list"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
