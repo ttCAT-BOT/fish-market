@@ -1,0 +1,127 @@
+/* Fish market page. Same look as the clan web app (ttbot/web/static/app.css): dark, IBM Plex, panels on near-black.
+   Wide screens get a table; under 760px each table row becomes a compact card row. */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --bg: #0a0b0d; --panel: #15181c; --inset: #0e1013; --raised: #262b31; --hover: #1f2429;
+  --line: #23282e; --line-2: #343a42; --ink: #e7e9ec; --ink-2: #b9bec5; --muted: #8d939c;
+  --accent: #c4533e; --accent-soft: rgba(196, 83, 62, 0.16); --ok: #5fbf87; --warn: #e3b341; --warn-bg: #221d12;
+  --err: #ff7a45; --series: #7fa6e6;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--body); }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1 { font-size: 24px; font-weight: 600; line-height: 1.2; }
+h2 { font-size: 18px; font-weight: 600; }
+h3 { font-size: 13px; font-weight: 600; color: var(--muted); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.quiet { color: var(--muted); margin: 8px 0; }
+.panel { background: var(--panel); border-radius: 10px; }
+
+header { margin-bottom: 16px; }
+#headline { font-size: 16px; margin-top: 8px; max-width: 70ch; }
+#outlook { color: var(--ink); font-weight: 600; margin-top: 4px; }
+.times { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 8px; font: 12px var(--mono); color: var(--muted); }
+.notice { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-weight: 500; }
+.status { padding: 32px 16px; text-align: center; }
+.status button { margin-top: 12px; background: var(--ink); color: var(--inset); border-radius: 6px; padding: 8px 16px; font-weight: 600; }
+
+#events { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.event { padding: 10px 14px; background: var(--panel); border-radius: 10px; border-left: 3px solid var(--series); display: grid; grid-template-columns: 1fr auto; gap: 0 12px; }
+.event b { font-weight: 600; }
+.event span { color: var(--ink-2); grid-column: 1; }
+.event time { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 12px var(--mono); color: var(--muted); }
+
+/* table, wide screens */
+.fishbox { padding: 4px 6px; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 8px; text-align: right; white-space: nowrap; }
+th { font-size: 12px; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line-2); vertical-align: bottom; }
+th button { text-align: inherit; min-height: 28px; }
+th button:hover, th[aria-sort] { color: var(--ink); }
+th small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+th:first-child, td:first-child { text-align: left; }
+tbody tr { cursor: pointer; border-bottom: 1px solid var(--line); }
+tbody tr:last-child { border-bottom: 0; }
+tbody tr:hover { background: var(--hover); }
+tbody tr.on { background: var(--accent-soft); }
+td { font-family: var(--mono); font-size: 13px; }
+td.name { font-family: var(--body); font-size: 14px; white-space: normal; }
+td.price { font-size: 16px; font-weight: 600; }
+.pick { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-align: left; min-height: 28px; overflow-wrap: anywhere; }
+.tag { display: inline-block; margin-left: 8px; padding: 1px 6px; border: 1px solid var(--warn); border-radius: 4px; color: var(--warn); font: 500 11px/1.5 var(--body); }
+.up { color: var(--ok); }
+.down { color: var(--err); }
+.flat { color: var(--ink-2); }
+.arrow { font-size: 9px; margin-right: 3px; }
+.lbl, .unit { display: none; }
+.spark { display: block; margin-left: auto; }
+.spark path { fill: none; stroke: var(--series); stroke-width: 1.5; }
+
+/* chosen fish */
+#detail { padding: 16px; scroll-margin: 8px; }
+.detail-top { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; }
+#detail-name { overflow-wrap: anywhere; }
+.ranges { display: flex; gap: 2px; background: var(--inset); border-radius: 8px; padding: 2px; }
+.ranges button { padding: 6px 12px; min-height: 32px; border-radius: 6px; color: var(--ink-2); font-size: 13px; }
+.ranges button[aria-pressed="true"] { background: var(--raised); color: var(--ink); font-weight: 600; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 12px 0 8px; }
+.stats dt { font-size: 12px; color: var(--muted); }
+.stats dd { font: 600 16px var(--mono); }
+.chart { position: relative; }
+#svg { display: block; width: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+#svg:focus:not(:focus-visible) { outline: none; }
+#svg .grid { stroke: var(--line); stroke-width: 1; }
+#svg .usual { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; }
+#svg .line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; }
+#svg .cross { stroke: var(--ink-2); stroke-width: 1; }
+#svg .dot { fill: var(--series); stroke: var(--panel); stroke-width: 2; }
+#svg text { font: 11px var(--mono); fill: var(--muted); }
+#svg text.usual-label { fill: var(--ink-2); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--raised); border: 1px solid var(--line-2); border-radius: 6px; padding: 4px 8px; font: 12px var(--mono); white-space: nowrap; }
+.tip b { display: block; font-size: 14px; }
+.tip span { color: var(--ink-2); }
+.flows { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+.flows ul { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; margin-top: 4px; }
+
+/* phones: each row is a small grid; the header row becomes the sort buttons */
+@media (max-width: 759px) {
+  main { padding: 16px 10px 32px; }
+  .fishbox { padding: 0 10px; }
+  table, thead, tbody { display: block; }
+  thead tr { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+  th { display: block; padding: 0; border: 0; }
+  th.nosort { display: none; }
+  th button { background: var(--inset); border-radius: 6px; padding: 4px 6px; min-height: 32px; }
+  th[aria-sort] button { background: var(--raised); }
+  th small { display: none; }
+  tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "name name price" "day week spark" "buy sell days"; gap: 4px 8px; padding: 12px 6px; margin: 0 -6px; align-items: center; }
+  td { display: block; padding: 0; text-align: left; font-size: 12px; min-width: 0; }
+  td.name { grid-area: name; }
+  td.price { grid-area: price; text-align: right; font-size: 17px; }
+  td.day { grid-area: day; }
+  td.week { grid-area: week; }
+  td.buy { grid-area: buy; }
+  td.sell { grid-area: sell; }
+  td.days { grid-area: days; text-align: right; }
+  td.spark-cell { grid-area: spark; }
+  .lbl { display: inline; color: var(--muted); font-family: var(--body); margin-right: 5px; }
+  .unit { display: inline; color: var(--muted); font: 400 11px var(--body); margin-left: 4px; }
+  .tag { margin-left: 4px; }
+}
+@media (min-width: 760px) { #stalls { display: none; } } /* the table header says it on wide screens */
+@media (prefers-reduced-motion: no-preference) {
+  button, tbody tr { transition: background-color 120ms ease, color 120ms ease; }
+}
